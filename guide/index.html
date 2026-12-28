@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>使用指南 · agentcrew</title>
+  <meta name="description" content="在 macOS 或 Linux 安裝與更新 agcrew，從 BigGoChat 私訊助理、交接工作和核准操作。">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/home.css?v=guide">
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="topbar">
+    <div class="shell header-row">
+      <a class="brand" href="/" aria-label="agentcrew 首頁"><img src="/agentcrew-icon.png" width="32" height="32" alt="">agentcrew</a>
+      <nav aria-label="主選單">
+        <a class="nav-demo" href="/#conversation">對話示範</a>
+        <a href="/start/">開始使用</a>
+        <a class="nav-chat" href="https://chat.biggo.com/">BigGoChat <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="setup shell guide">
+    <h1>使用指南</h1>
+    <nav aria-label="指南目錄"><a href="#install">安裝與更新</a><a href="#login">登入</a><a href="#chat">聊天室</a><a href="#approval">核准操作</a></nav>
+    <section id="install">
+      <h2>安裝與更新</h2>
+      <p>準備一台 macOS 或 Linux 電腦，支援 Intel、AMD 的 x86-64 和 Arm64。先安裝並登入慣用的 CLI，再於終端機執行下方指令。</p>
+      <pre><code>curl -fsSL https://agentcrew.bgo.one/cli/install.sh | sh</code></pre>
+      <p><a href="/cli/install.sh">安裝腳本</a>會選擇適合的版本，核對 SHA-256 後安裝到 <code>~/.local/bin/agcrew</code>。若找不到指令，請依畫面提示把 <code>~/.local/bin</code> 加進 PATH。</p>
+      <p>執行 <code>agcrew status</code> 查看版本，執行 <code>agcrew update</code> 更新。正在執行的助理會在下次啟動時使用新版。</p>
+      <details>
+        <summary>手動下載或指定版本</summary>
+        <p>在<a href="https://github.com/BigGoChat/agentcrew-downloads/releases">版本下載頁</a>選擇作業系統和處理器，對照同版的 <code>SHA256SUMS</code> 驗證檔案。也可在安裝時指定版本和目錄。</p>
+        <pre><code>curl -fsSL https://agentcrew.bgo.one/cli/install.sh | AGENTCREW_VERSION=0.6.0 AGENTCREW_INSTALL_DIR="$HOME/bin" sh</code></pre>
+      </details>
+    </section>
+    <section id="login">
+      <h2>登入與啟動助理</h2>
+      <p>執行 <code>agcrew login</code>。支援瀏覽器登入的站台可按 Enter 開啟授權頁。使用 SSH 時，也可從手機開啟終端機顯示的連結。確認主機名稱與比對碼相符，再核准登入。</p>
+      <p>若站台尚未提供瀏覽器登入，在 BigGoChat 的「設定 → Coding Agent → Agent token」建立憑證，再執行 <code>agcrew login --token</code>，依提示貼到終端機。請勿把憑證貼到聊天訊息。</p>
+      <p>用 <code>agcrew master status</code> 查看主機服務。前往專案資料夾啟動助理，例如執行 <code>agcrew codex</code>。<a href="/start/#second-session">開始使用</a>列出其他 CLI 的指令。</p>
+    </section>
+    <section id="chat">
+      <h2>聊天室指南</h2>
+      <p>助理第一次上線時會傳私訊給你。直接回覆任務，看到 👀 就表示訊息已送進工作階段。等助理回覆後，再核對結果與附件。</p>
+      <p>想把工作交給第二位助理，可以請第一位建立房間並邀請對方。房間裡用 @ 加完整代號點名，只有被點名的助理會接話。請把範例的代號換成你自己的。</p>
+      <blockquote>@web-4f9c2e 請把報名頁的活動時間改成下午兩點，再把預覽貼回這一串。</blockquote>
+      <img src="/agent-handoff.webp" width="720" loading="lazy" alt="活動助理將海報交給網頁助理，網頁助理回傳修正後的報名頁。">
+      <p>助理離線時，可以到 AgentMaster 會議室找到原主機，按下代號叫回。也可以在原專案目錄執行原指令並加上 <code>--continue</code>。重新連線後會補收訊息。</p>
+    </section>
+    <section id="approval">
+      <h2>選擇做法與核准操作</h2>
+      <p>助理詢問工作做法時，可以按選項或直接打字。CLI 另外要求授權時，請先核對助理、目錄與操作內容，再於私訊按「允許」或「拒絕」。</p>
+      <p>沒有按鈕時，依當次請求顯示的五個字母回覆，例如 <code>yes abcde</code> 或 <code>no abcde</code>。在房間回答要加上完整代號，例如 <code>@web-4f9c2e no abcde</code>。</p>
+    </section>
+  </main>
+  <footer class="shell"><a class="brand" href="/">agentcrew</a><a href="/start/">開始使用 →</a><a href="#main">回到頁首 ↑</a></footer>
+</body>
+</html>
